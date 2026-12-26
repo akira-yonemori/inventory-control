@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { blockInProduction } from '@/lib/dev-only'
 import { readSheet } from '@/lib/google-sheets/read'
 import { getSheetsClient } from '@/lib/google-sheets/client'
 
@@ -50,6 +51,9 @@ const EXPECTED_STRUCTURE: Record<string, Array<{ field: string; expectedHeaders:
 }
 
 export async function GET() {
+  const blocked = blockInProduction()
+  if (blocked) return blocked
+
   try {
     const sheets = await getSheetsClient()
     const spreadsheetId = process.env.SPREADSHEET_ID!

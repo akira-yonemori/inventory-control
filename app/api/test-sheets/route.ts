@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server'
+import { blockInProduction } from '@/lib/dev-only'
 import { readSheet } from '@/lib/google-sheets/read'
 import { getSheetsClient } from '@/lib/google-sheets/client'
 
 export async function GET(request: Request) {
+  const blocked = blockInProduction()
+  if (blocked) return blocked
+
   const { searchParams } = new URL(request.url)
   const sheetName = searchParams.get('sheet') || 'products'
   
@@ -31,7 +35,6 @@ export async function GET(request: Request) {
           message: 'スプレッドシートへのアクセスに失敗しました',
           error: metaError instanceof Error ? metaError.message : 'Unknown error',
           details: {
-            spreadsheetId,
             errorType: 'SPREADSHEET_ACCESS_ERROR',
             hint: 'サービスアカウントに共有権限が付与されているか確認してください',
           },
@@ -78,7 +81,6 @@ export async function GET(request: Request) {
     
     // より詳細なエラー情報を返す
     const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-    const errorStack = error instanceof Error ? error.stack : undefined
     
     return NextResponse.json(
       {
@@ -86,10 +88,8 @@ export async function GET(request: Request) {
         message: 'データの読み取りに失敗しました',
         error: errorMessage,
         details: {
-          spreadsheetId: process.env.SPREADSHEET_ID,
           sheetName,
           errorType: error instanceof Error ? error.constructor.name : 'Unknown',
-          stack: errorStack,
         },
       },
       { status: 500 }

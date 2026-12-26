@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server'
+import { blockInProduction } from '@/lib/dev-only'
 import { readSheet } from '@/lib/google-sheets/read'
 import { getSheetsClient } from '@/lib/google-sheets/client'
 
 /** 全シートのヘッダー構造を取得（列構成の確認用） */
 export async function GET() {
+  const blocked = blockInProduction()
+  if (blocked) return blocked
+
   try {
     const sheets = await getSheetsClient()
     const spreadsheetId = process.env.SPREADSHEET_ID!
