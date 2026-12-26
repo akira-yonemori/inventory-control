@@ -5,7 +5,7 @@ import type { Order } from '@/types'
 
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getSession()
@@ -25,7 +25,7 @@ export async function PUT(
       )
     }
 
-    await updateOrderStatus(params.id, status)
+    await updateOrderStatus((await params).id, status)
 
     return NextResponse.json({
       success: true,

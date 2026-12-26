@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
 type Props = {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export default async function ProductDetailPage({ params }: Props) {
@@ -16,13 +16,13 @@ export default async function ProductDetailPage({ params }: Props) {
     redirect("/login")
   }
 
-  const product = await getProductById(params.id)
+  const product = await getProductById((await params).id)
 
   if (!product) {
     notFound()
   }
 
-  const inventory = await getInventoryByProductId(params.id)
+  const inventory = await getInventoryByProductId((await params).id)
 
   return (
     <main className="flex min-h-screen flex-col p-8">

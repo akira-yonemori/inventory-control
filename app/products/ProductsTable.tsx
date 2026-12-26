@@ -23,6 +23,41 @@ function SortIcon({ order }: { order: SortOrder | null }) {
   return <span className="ml-1">{order === "asc" ? "↑" : "↓"}</span>
 }
 
+function SortableHeader({
+  sortKey,
+  align = "left",
+  activeKey,
+  sortOrder,
+  onSort,
+}: {
+  sortKey: SortKey
+  align?: "left" | "center" | "right"
+  activeKey: SortKey | null
+  sortOrder: SortOrder
+  onSort: (key: SortKey) => void
+}) {
+  return (
+    <th
+      className={`px-4 py-3 text-sm font-semibold ${
+        align === "right"
+          ? "text-right"
+          : align === "center"
+            ? "text-center"
+            : "text-left"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => onSort(sortKey)}
+        className="inline-flex items-center hover:text-foreground"
+      >
+        {SORT_LABELS[sortKey]}
+        <SortIcon order={activeKey === sortKey ? sortOrder : null} />
+      </button>
+    </th>
+  )
+}
+
 export function ProductsTable({ products }: { products: Product[] }) {
   const [sortKey, setSortKey] = useState<SortKey | null>(null)
   const [sortOrder, setSortOrder] = useState<SortOrder>("asc")
@@ -35,6 +70,8 @@ export function ProductsTable({ products }: { products: Product[] }) {
       setSortOrder("asc")
     }
   }
+
+  const sortProps = { activeKey: sortKey, sortOrder, onSort: handleSort }
 
   const sortedProducts = useMemo(() => {
     if (!sortKey) return products
@@ -68,55 +105,19 @@ export function ProductsTable({ products }: { products: Product[] }) {
     })
   }, [products, sortKey, sortOrder])
 
-  const SortableHeader = ({
-    sortKey: key,
-    label,
-    align = "left",
-  }: {
-    sortKey: SortKey
-    label: string
-    align?: "left" | "center" | "right"
-  }) => (
-    <th
-      className={`px-4 py-3 text-sm font-semibold ${
-        align === "right"
-          ? "text-right"
-          : align === "center"
-            ? "text-center"
-            : "text-left"
-      }`}
-    >
-      <button
-        type="button"
-        onClick={() => handleSort(key)}
-        className="inline-flex items-center hover:text-foreground"
-      >
-        {label}
-        <SortIcon order={sortKey === key ? sortOrder : null} />
-      </button>
-    </th>
-  )
-
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
           <tr className="border-b bg-muted/50">
-            <SortableHeader sortKey="productId" label={SORT_LABELS.productId} />
+            <SortableHeader sortKey="productId" {...sortProps} />
             <th className="px-4 py-3 text-center text-sm font-semibold w-16">
               画像
             </th>
-            <SortableHeader sortKey="name" label={SORT_LABELS.name} />
-            <SortableHeader
-              sortKey="size"
-              label={SORT_LABELS.size}
-              align="center"
-            />
-            <SortableHeader
-              sortKey="productCode"
-              label={SORT_LABELS.productCode}
-            />
-            <SortableHeader sortKey="barcode" label={SORT_LABELS.barcode} />
+            <SortableHeader sortKey="name" {...sortProps} />
+            <SortableHeader sortKey="size" align="center" {...sortProps} />
+            <SortableHeader sortKey="productCode" {...sortProps} />
+            <SortableHeader sortKey="barcode" {...sortProps} />
             <th className="px-4 py-3 text-right text-sm font-semibold">
               <button
                 type="button"

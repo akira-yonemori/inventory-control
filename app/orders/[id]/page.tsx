@@ -14,7 +14,7 @@ const STATUS_LABELS: Record<string, string> = {
 }
 
 type Props = {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export default async function OrderDetailPage({ params }: Props) {
@@ -24,7 +24,7 @@ export default async function OrderDetailPage({ params }: Props) {
     redirect("/login")
   }
 
-  const items = await getOrdersByOrderId(params.id)
+  const items = await getOrdersByOrderId((await params).id)
 
   if (!items.length) {
     notFound()
@@ -60,7 +60,7 @@ export default async function OrderDetailPage({ params }: Props) {
         <div className="rounded-lg border bg-card p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold">注文ID: {params.id}</h1>
+              <h1 className="text-2xl font-bold">注文ID: {(await params).id}</h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 注文日: {items[0]?.orderDate || '-'}
               </p>
@@ -109,7 +109,7 @@ export default async function OrderDetailPage({ params }: Props) {
 
           <div className="mt-8 border-t pt-6">
             <h2 className="mb-4 font-semibold">ステータスを変更</h2>
-            <OrderStatusForm orderId={params.id} currentStatus={status} />
+            <OrderStatusForm orderId={(await params).id} currentStatus={status} />
           </div>
         </div>
       </div>

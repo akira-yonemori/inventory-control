@@ -1,6 +1,6 @@
 # 在庫注文管理システム
 
-Google Spreadsheetをデータベースとして使用する、PWA対応の在庫・受注・売上管理システムです。
+Google Spreadsheetをデータベースとして使用する、在庫・受注・売上管理システムです。
 
 ## 📚 ドキュメント
 
@@ -46,17 +46,17 @@ Google Spreadsheetをデータベースとして使用する、PWA対応の在�
 - ✅ 受注管理機能（注文作成、ステータス管理）
 - ✅ 売上管理機能（レポート、グラフ表示）
 - ✅ ダッシュボードによる経営指標の可視化
-- ✅ PWA対応（オフライン機能、インストール可能）
+- ⬜ PWA対応（オフライン機能、インストール可能）は未実装
 
 ### 技術スタック
-- **フロントエンド**: Next.js 14+ (App Router) + TypeScript
+- **フロントエンド**: Next.js 16 (App Router) + TypeScript
 - **UI**: Tailwind CSS + shadcn/ui
 - **認証**: NextAuth.js (Google OAuth)
 - **データベース**: Google Spreadsheet API
 - **バーコードスキャン**: @zxing/library
 - **グラフ**: Recharts
 - **状態管理**: Zustand + TanStack Query
-- **PWA**: next-pwa
+- **PWA**: 未実装（入れてあった next-pwa は使われておらず、既知の欠陥もあったため外した）
 - **ホスティング**: Vercel
 
 ---

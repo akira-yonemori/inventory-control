@@ -4,7 +4,7 @@ import { getProductById, updateProduct, deleteProductById } from '@/lib/google-s
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getSession()
@@ -16,7 +16,7 @@ export async function GET(
       )
     }
     
-    const product = await getProductById(params.id)
+    const product = await getProductById((await params).id)
     
     if (!product) {
       return NextResponse.json(
@@ -43,7 +43,7 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getSession()
@@ -56,7 +56,7 @@ export async function PUT(
     }
     
     const body = await request.json()
-    await updateProduct(params.id, body)
+    await updateProduct((await params).id, body)
     
     return NextResponse.json({
       success: true,
@@ -76,7 +76,7 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getSession()
@@ -88,7 +88,7 @@ export async function DELETE(
       )
     }
     
-    await deleteProductById(params.id)
+    await deleteProductById((await params).id)
     
     return NextResponse.json({
       success: true,

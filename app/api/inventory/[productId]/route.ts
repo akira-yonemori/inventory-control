@@ -9,7 +9,7 @@ import {
 
 export async function GET(
   request: Request,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) {
   try {
     const session = await getSession()
@@ -21,7 +21,7 @@ export async function GET(
       )
     }
     
-    const inventory = await getInventoryByProductId(params.productId)
+    const inventory = await getInventoryByProductId((await params).productId)
     
     if (!inventory) {
       return NextResponse.json(
@@ -48,7 +48,7 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) {
   try {
     const session = await getSession()
@@ -65,9 +65,9 @@ export async function PUT(
     
     // quantityのみの更新の場合
     if (body.quantity !== undefined && Object.keys(body).length === 1) {
-      await updateInventoryQuantity(params.productId, parseInt(body.quantity), updatedBy)
+      await updateInventoryQuantity((await params).productId, parseInt(body.quantity), updatedBy)
     } else {
-      await updateInventory(params.productId, body, updatedBy)
+      await updateInventory((await params).productId, body, updatedBy)
     }
     
     return NextResponse.json({
@@ -88,7 +88,7 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) {
   try {
     const session = await getSession()
@@ -100,7 +100,7 @@ export async function DELETE(
       )
     }
     
-    await deleteInventoryItem(params.productId)
+    await deleteInventoryItem((await params).productId)
     
     return NextResponse.json({
       success: true,
