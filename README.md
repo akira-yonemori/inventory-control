@@ -142,6 +142,9 @@ NEXTAUTH_SECRET=your-secret-key
 GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 
+# 使ってよい人のメールアドレス（カンマ区切り・書かないと誰も入れない）
+ALLOWED_EMAILS=you@example.com
+
 # Google Spreadsheet
 SPREADSHEET_ID=your-spreadsheet-id
 GOOGLE_SERVICE_ACCOUNT_EMAIL=your-service-account-email

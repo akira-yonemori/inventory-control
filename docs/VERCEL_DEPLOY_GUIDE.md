@@ -142,6 +142,14 @@ git push -u origin main
 | **Value** | `.env.local` の `GOOGLE_CLIENT_SECRET` の値 |
 | **Environment** | Production, Preview, Development すべてにチェック |
 
+#### ④-2 ALLOWED_EMAILS
+
+| 項目 | 値 |
+|------|-----|
+| **Name** | `ALLOWED_EMAILS` |
+| **Value** | 使ってよい人のメールアドレス（カンマ区切り）。**入れないと誰もログインできません** |
+| **Environment** | Production, Preview, Development すべてにチェック |
+
 #### ⑤ SPREADSHEET_ID
 
 | 項目 | 値 |
