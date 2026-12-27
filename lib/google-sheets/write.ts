@@ -41,7 +41,9 @@ export async function deleteRow(sheetName: string, rowIndex: number) {
     s => s.properties?.title === sheetName
   )
   
-  if (!sheet?.properties?.sheetId) {
+  // 最初のシートの ID は 0 なので、「値が無い」ときだけ止める
+  const sheetId = sheet?.properties?.sheetId
+  if (sheetId === undefined || sheetId === null) {
     throw new Error(`Sheet "${sheetName}" not found`)
   }
   
@@ -52,7 +54,7 @@ export async function deleteRow(sheetName: string, rowIndex: number) {
         {
           deleteDimension: {
             range: {
-              sheetId: sheet.properties.sheetId,
+              sheetId,
               dimension: 'ROWS',
               startIndex: rowIndex - 1,
               endIndex: rowIndex,
