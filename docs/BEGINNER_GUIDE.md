@@ -226,12 +226,7 @@ Next.jsは、Webアプリケーションを作るためのフレームワーク�
    npm install zustand @tanstack/react-query
    ```
 
-6. **次のコマンドを実行**
-   ```bash
-   npm install next-pwa
-   ```
-
-7. **最後のコマンドを実行**
+6. **最後のコマンドを実行**
    ```bash
    npm install clsx tailwind-merge class-variance-authority lucide-react @radix-ui/react-slot
    ```

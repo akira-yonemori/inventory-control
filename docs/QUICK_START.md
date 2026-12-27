@@ -15,7 +15,6 @@ npm install @zxing/library
 npm install recharts
 npm install zustand
 npm install @tanstack/react-query
-npm install next-pwa
 
 # 開発依存関係
 npm install -D @types/node
@@ -161,19 +160,12 @@ openssl rand -base64 32
 
 #### `next.config.js`
 ```javascript
-const withPWA = require('next-pwa')({
-  dest: 'public',
-  register: true,
-  skipWaiting: true,
-  disable: process.env.NODE_ENV === 'development',
-})
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
 }
 
-module.exports = withPWA(nextConfig)
+module.exports = nextConfig
 ```
 
 #### `tsconfig.json`（推奨設定）

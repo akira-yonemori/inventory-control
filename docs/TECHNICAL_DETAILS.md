@@ -154,6 +154,9 @@ const codeReader = new BrowserMultiFormatReader()
 ### PWA
 
 #### next-pwa
+
+> **今は使っていません**：PWA 対応は未実装です。以前の手順にあった `next-pwa` は、既知の欠陥があり使ってもいなかったため外しました。入れないでください。以下は当時の設計の記録です。
+
 **選択理由:**
 - Next.jsとの統合が簡単
 - Service Worker自動生成

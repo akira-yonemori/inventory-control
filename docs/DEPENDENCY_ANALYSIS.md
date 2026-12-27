@@ -86,6 +86,8 @@ export { handler as GET, handler as POST }
 
 ### 2. next-pwa + Next.js 14
 
+> **今は使っていません**：PWA 対応は未実装です。以前の手順にあった `next-pwa` は、既知の欠陥があり使ってもいなかったため外しました。入れないでください。以下は当時の調べの記録です。
+
 **潜在的な問題:**
 - next-pwaはNext.js 13/14のApp Routerで一部制限あり
 - Service Workerの生成タイミングに注意が必要
@@ -402,17 +404,10 @@ Error: Cannot find module 'next-pwa'
 ```
 
 **原因:**
-- パッケージのインストール漏れ
-- next.config.jsの設定ミス
+- next.config.js に、外した `next-pwa` の設定が残っている
 
 **解決方法:**
-```bash
-# パッケージをインストール
-npm install next-pwa
-
-# next.config.jsを確認
-# CommonJS形式で記述されているか確認
-```
+- next.config.js から `next-pwa` の行を消す（PWA 対応は未実装です。以前の手順にあった `next-pwa` は、既知の欠陥があり使ってもいなかったため外しました。入れないでください。）
 
 ---
 
@@ -554,12 +549,7 @@ Error: Cannot find module './flex-spec'
    npm install @zxing/library recharts
    ```
 
-6. **PWA**
-   ```bash
-   npm install next-pwa
-   ```
-
-7. **開発依存関係**
+6. **開発依存関係**
    ```bash
    npm install -D @types/node eslint-config-next prettier
    ```

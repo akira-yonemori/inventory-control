@@ -41,7 +41,7 @@ Google Spreadsheetをデータベースとして使用する、PWA対応の在�
 ### 1. プロジェクト初期化
 ```bash
 npx create-next-app@latest . --typescript --tailwind --app --no-src-dir
-npm install next-auth@beta googleapis @zxing/library recharts zustand @tanstack/react-query next-pwa
+npm install next-auth@beta googleapis @zxing/library recharts zustand @tanstack/react-query
 ```
 
 ### 2. Google Cloud Console設定
